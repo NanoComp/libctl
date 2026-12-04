@@ -868,12 +868,24 @@ static int adapt_integrate(integrand f, void *fdata, unsigned dim, const double 
                            const double *xmax, unsigned maxEval, double reqAbsError,
                            double reqRelError, double *val, double *err);
 
+typedef struct {
+  multivar_func f;
+  void *fdata;
+} num_wrap_data;
+
+static double num_wrap(unsigned ndim, const double *x, void *fdata_) {
+  num_wrap_data *fdata = (num_wrap_data *)fdata_;
+  return fdata->f((integer)ndim, (double *)x, fdata->fdata);
+}
+
 number adaptive_integration(multivar_func f, number *xmin, number *xmax, integer n, void *fdata,
                             number abstol, number reltol, integer maxnfe, number *esterr,
                             integer *errflag) {
   double val;
-  *errflag =
-      adapt_integrate((integrand)f, fdata, n, xmin, xmax, maxnfe, abstol, reltol, &val, esterr);
+  num_wrap_data wdata;
+  wdata.f = f;
+  wdata.fdata = fdata;
+  *errflag = adapt_integrate(num_wrap, &wdata, n, xmin, xmax, maxnfe, abstol, reltol, &val, esterr);
   return val;
 }
 
