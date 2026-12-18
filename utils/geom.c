@@ -319,6 +319,23 @@ boolean point_in_fixed_objectp(vector3 p, geometric_object o) {
   return point_in_fixed_pobjectp(p, &o);
 }
 
+static int geom_box_contains_point(const geom_box *b, vector3 p);
+
+/* For blocks in the standard basis, compute each face directly. Subtracting
+   the center from a point on a face can round past the half-width, and
+   adding the full width to the lower face can round the upper face inward.
+   Use the same closed interval for direct queries and the geometry tree. */
+static int standard_block_bounds(const geometric_object *o, geom_box *box) {
+  static const matrix3x3 identity = {{1, 0, 0}, {0, 1, 0}, {0, 0, 1}};
+  if (o->subclass.block_data->which_subclass != BLK BLOCK_SELF ||
+      !matrix3x3_equal(o->subclass.block_data->projection_matrix, identity))
+    return 0;
+  vector3 half = vector3_scale(0.5, o->subclass.block_data->size);
+  box->low = vector3_minus(o->center, half);
+  box->high = vector3_plus(o->center, half);
+  return 1;
+}
+
 /* as point_in_fixed_objectp, but sets o to the object in question (if true)
    (which may be different from the input o if o is a compound object) */
 boolean point_in_fixed_pobjectp(vector3 p, geometric_object *o) {
@@ -360,6 +377,8 @@ boolean point_in_fixed_pobjectp(vector3 p, geometric_object *o) {
         return 0;
     }
     case GEOM BLOCK: {
+      geom_box bounds;
+      if (standard_block_bounds(o, &bounds)) return geom_box_contains_point(&bounds, p);
       vector3 proj = matrix3x3_vector3_mult(o->subclass.block_data->projection_matrix, r);
       switch (o->subclass.block_data->which_subclass) {
         case BLK BLOCK_SELF: {
@@ -1180,6 +1199,7 @@ void geom_get_bounding_box(geometric_object o, geom_box *box) {
       break;
     }
     case GEOM BLOCK: {
+      if (standard_block_bounds(&o, box)) break;
       /* blocks are easy: just enlarge the box to be big enough to
          contain all 8 corners of the block. */
 
