@@ -20,7 +20,7 @@ geomtst_SOURCES = geomtst.c
 geomtst_LDADD = libctlgeom.la
 geomtst_CPPFLAGS = -I$(top_srcdir)/src
 
-check_PROGRAMS = test-prism test-mesh
+check_PROGRAMS = test-prism test-mesh test-block
 
 test_prism_SOURCES = test-prism.c
 test_prism_LDADD   = libctlgeom.la
@@ -30,7 +30,11 @@ test_mesh_SOURCES = test-mesh.c
 test_mesh_LDADD   = libctlgeom.la
 test_mesh_CPPFLAGS = -I$(top_srcdir)/src
 
-TESTS = test-prism test-mesh
+test_block_SOURCES = test-block.c
+test_block_LDADD   = libctlgeom.la
+test_block_CPPFLAGS = -I$(top_srcdir)/src
+
+TESTS = test-prism test-mesh test-block
 
 dist_man_MANS = gen-ctl-io.1
 
