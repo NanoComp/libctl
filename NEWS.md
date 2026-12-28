@@ -1,5 +1,13 @@
 # Libctl Release Notes
 
+## libctl 4.7.2
+
+12/28/2026
+
+* Bugfix for blocks with shared faces ([#105]).
+
+* Bugfix for prisms with slanted sidewalls ([#99]).
+
 ## libctl 4.7.1
 
 6/26/2026
@@ -484,3 +492,5 @@
 [#93]: https://github.com/NanoComp/libctl/issues/93
 [#94]: https://github.com/NanoComp/libctl/issues/94
 [#96]: https://github.com/NanoComp/libctl/issues/96
+[#96]: https://github.com/NanoComp/libctl/issues/99
+[#96]: https://github.com/NanoComp/libctl/issues/105
