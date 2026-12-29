@@ -91,7 +91,9 @@ Guile is an extension/scripting language implementation based on Scheme, and we 
 
 - **Important:** Most Linux distributions come with Guile already installed. You can check by seeing whether you can run `guile --version` from the command line. In that case, do **not** install your own version of Guile from source &mdash; having two versions of Guile on the same system will cause problems. However, by default most distributions install only the Guile libraries and not the programming headers &mdash; to compile libctl, you should install the **guile-devel** or **guile-dev** package.
 
-It is possible to compile libcti *without* having Guile on your system by passing `--without-guile` to the `configure` script.   (Guile is not necessary to install the Python interface to Meep and MPB.)   However, to do this, you must be building from an official `.tar.gz` package on the [releases page](https://github.com/NanoComp/libctl/releases); building directly from the libctl git repo requires Guile in order to generate certain source files.
+It is possible to build the `libctlgeom` library *without* having Guile on your system by passing `--without-guile` to the `configure` script. The Guile-dependent `libctl` library itself is not built in this configuration. Guile is not necessary to install the Python interface to Meep and MPB.
+
+For a build without Guile, use an official `.tar.gz` package on the [releases page](https://github.com/NanoComp/libctl/releases), which includes the generated source files for `libctlgeom`. Building directly from the libctl Git repository requires Guile to generate those files.
 
 ### Building From Source
 
